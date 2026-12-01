@@ -10,7 +10,6 @@ const MENUS: Record<string, any[]> = {
     { name: "Accounts", href: "/accounts", icon: Users },
     { name: "Offers", href: "/offers", icon: Tag },
     { name: "Withdrawals", href: "/withdrawals", icon: Banknote },
-    { name: "Shortener", href: "/shortener", icon: LinkIcon },
     { name: "Audit Logs", href: "/audit", icon: Shield },
     { name: "Profile", href: "/profile", icon: User },
     { name: "Support", href: "/support", icon: Headphones },
@@ -23,24 +22,35 @@ const MENUS: Record<string, any[]> = {
     { name: "Profile", href: "/profile", icon: User },
     { name: "Support", href: "/support", icon: Headphones },
   ],
-  user: [
+  employee: [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+    { name: "Accounts", href: "/accounts", icon: Users },
     { name: "Offers", href: "/offers", icon: Tag },
-    { name: "Shortener", href: "/shortener", icon: LinkIcon },
     { name: "Profile", href: "/profile", icon: User },
     { name: "Support", href: "/support", icon: Headphones },
   ],
-  // Baaki roles (employee, publisher, affiliate) ka menu bhi isi tarah add ho sakta hai
-  default: [
+  publisher: [
+    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+    { name: "Accounts", href: "/accounts", icon: Users },
+    { name: "Offers", href: "/offers", icon: Tag },
+    { name: "Withdrawals", href: "/withdrawals", icon: Banknote },
+    { name: "Profile", href: "/profile", icon: User },
+    { name: "Support", href: "/support", icon: Headphones },
+  ],
+  affiliate: [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { name: "Offers", href: "/offers", icon: Tag },
+    { name: "My Short Links", href: "/shortener", icon: LinkIcon }, // Affiliate ka Shortener feature
+    { name: "Withdrawals", href: "/withdrawals", icon: Banknote },
     { name: "Profile", href: "/profile", icon: User },
-  ]
+    { name: "Support", href: "/support", icon: Headphones },
+  ],
 };
 
 export function Sidebar({ role }: { role: string }) {
   const pathname = usePathname();
-  const menuItems = MENUS[role] || MENUS.default;
+  // Agar koi role match nahi hota, toh default me Affiliate ka menu dikhega
+  const menuItems = MENUS[role] || MENUS.affiliate; 
 
   return (
     <aside className="w-64 bg-surface border-r border-border min-h-screen flex flex-col hidden md:flex fixed top-0 left-0 z-40">
