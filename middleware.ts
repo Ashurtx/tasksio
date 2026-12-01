@@ -8,11 +8,11 @@ function getSecret(): Uint8Array {
   return new TextEncoder().encode(s);
 }
 
+// Yahan '/api/auth' add kar diya hai taaki logout route block na ho
 const PUBLIC_PREFIXES = [
   "/login",
   "/setup",
-  "/api/auth/login",
-  "/api/auth/logout",
+  "/api/auth", 
   "/api/bootstrap-owner",
   "/_next",
   "/favicon.ico",
@@ -20,6 +20,8 @@ const PUBLIC_PREFIXES = [
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  
+  // Agar public route hai toh aage jane do
   if (PUBLIC_PREFIXES.some((p) => pathname.startsWith(p))) {
     return NextResponse.next();
   }
@@ -41,7 +43,6 @@ function redirect(req: NextRequest) {
   }
   const url = req.nextUrl.clone();
   url.pathname = "/login";
-  url.searchParams.set("from", req.nextUrl.pathname);
   return NextResponse.redirect(url);
 }
 
