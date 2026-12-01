@@ -10,23 +10,27 @@ export function OfferActions({ offer }: { offer: any }) {
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  async function handleDelete() {
+    async function handleDelete() {
     if (!confirm("Kya aap sach me is offer ko delete karna chahte hain?")) return;
     
     setIsDeleting(true);
     try {
       const res = await fetch(`/api/offers/${offer.id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Failed to delete");
+      
+      // AGAR ERROR AAYE TOH ASLI MESSAGE DIKHAO
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.error || "Failed to delete");
+      }
       
       setIsOpen(false);
       router.refresh();
-    } catch (err) {
-      alert("Error deleting offer");
+    } catch (err: any) {
+      alert(`Error: ${err.message}`); // Ab yahan asli error dikhega
     } finally {
       setIsDeleting(false);
     }
-  }
-
+    }
   function handleCopy() {
     const link = `https://yourdomain.com/track?offer=${offer.id}`; // Filhal dummy link
     navigator.clipboard.writeText(link);
