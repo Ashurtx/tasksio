@@ -4,24 +4,13 @@ export const ROLE_RANK: Record<string, number> = {
   employee: 60,
   publisher: 40,
   affiliate: 20,
-  user: 10,
+  // 'user' hata diya gaya hai
 };
 
-/**
- * Creation matrix from final requirements:
- * Owner → Admin only
- * Admin → Employee, Publisher, Affiliate
- * Employee → Publisher, Affiliate
- * Publisher → Affiliate
- * Affiliate/User → none
- */
 export const ROLE_CREATABLE: Record<string, string[]> = {
   owner: ["admin"],
   admin: ["employee", "publisher", "affiliate"],
   employee: ["publisher", "affiliate"],
   publisher: ["affiliate"],
-  affiliate: [],
-  user: [],
+  affiliate: [], // Affiliate kisi ko nahi bana sakta
 };
-
-export type Role = keyof typeof ROLE_RANK;
