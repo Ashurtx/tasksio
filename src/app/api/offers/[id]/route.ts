@@ -39,12 +39,26 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 }
 
 // Delete Offer
+// Delete Offer
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const me = await requireAuth();
-    if (me.role !== "owner" && me.role !== "admin") throw new HttpError(403, "Forbidden");
+    
+    // Only Owner and Admin can delete
+    if (me.role !== "owner" && me.role !== "admin") {
+      throw new HttpError(403, "Only Owner and Admin can delete offers");
+    }
 
-    await db.delete(schema.offers).where(eq(schema.offers.id, params.id));
+    // 1. Pehle saari assignments delete karo jo is offer se judi hain
+    // (Warna foreign key error aayega)
+    await db.delete(schema.offerAssignments).where(eq(schema.offerAssignments.offerId, params.id));
+    
+    // 2. Ab offer ko delete karo
+    const deleted = await db.delete(schema.offers).where(eq(schema.offers.id, params.id)).returning();
+
+    if (deleted.length === 0) {
+      throw new HttpError(404, "Offer not found");
+    }
 
     await audit({ actorId: me.id, action: "offer.delete", targetType: "offer", targetId: params.id });
     return json({ ok: true });
