@@ -2,13 +2,15 @@ import { requireAuth } from "@/lib/auth/require";
 import { db, schema } from "@/lib/db";
 import { desc } from "drizzle-orm";
 import { CreateOfferModal } from "@/components/offers/CreateOfferModal";
-import { Copy, Tag } from "lucide-react";
+import { OfferActions } from "@/components/offers/OfferActions"; // Naya component
 
+// YEH LINE CACHE FIX KAREGI
 export const dynamic = 'force-dynamic';
+
 export default async function OffersPage() {
   const user = await requireAuth();
   
-  // Filhal saare offers fetch kar rahe hain
+  // Har baar naya data fetch hoga
   const offers = await db
     .select()
     .from(schema.offers)
@@ -33,9 +35,7 @@ export default async function OffersPage() {
               <tr>
                 <th className="text-left px-4 py-3 font-medium text-text-secondary">#</th>
                 <th className="text-left px-4 py-3 font-medium text-text-secondary">Offer Name</th>
-                <th className="text-left px-4 py-3 font-medium text-text-secondary">Advertiser</th>
                 <th className="text-left px-4 py-3 font-medium text-text-secondary">Payout</th>
-                <th className="text-left px-4 py-3 font-medium text-text-secondary">Country</th>
                 <th className="text-left px-4 py-3 font-medium text-text-secondary">Status</th>
                 <th className="text-right px-4 py-3 font-medium text-text-secondary">Actions</th>
               </tr>
@@ -45,9 +45,7 @@ export default async function OffersPage() {
                 <tr key={offer.id} className="border-b border-border hover:bg-[#fafafa]">
                   <td className="px-4 py-3 text-text-secondary">#{offer.offerNumber}</td>
                   <td className="px-4 py-3 font-medium">{offer.name}</td>
-                  <td className="px-4 py-3 text-text-secondary">{offer.advertiser || "—"}</td>
                   <td className="px-4 py-3 font-semibold text-primary">₹{offer.originalPayout}</td>
-                  <td className="px-4 py-3 text-text-secondary">{offer.countries.join(", ") || "Global"}</td>
                   <td className="px-4 py-3">
                     <span className={`px-2 py-1 rounded text-xs font-semibold capitalize
                       ${offer.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}`}>
@@ -55,19 +53,16 @@ export default async function OffersPage() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <button className="btn-secondary text-xs px-3 py-1.5 inline-flex items-center gap-1">
-                      <Copy size={12} /> Copy Link
-                    </button>
+                    {canCreate && (
+                      <OfferActions offer={offer} />
+                    )}
                   </td>
                 </tr>
               ))}
               {offers.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-4 py-16 text-center">
-                    <div className="flex flex-col items-center justify-center text-text-secondary">
-                      <Tag size={40} className="mb-3 opacity-20" />
-                      <p>No offers found. Create your first offer!</p>
-                    </div>
+                  <td colSpan={5} className="px-4 py-16 text-center text-text-secondary">
+                    No offers found. Create your first offer!
                   </td>
                 </tr>
               )}
