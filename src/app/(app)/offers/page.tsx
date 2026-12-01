@@ -4,6 +4,7 @@ import { desc } from "drizzle-orm";
 import { CreateOfferModal } from "@/components/offers/CreateOfferModal";
 import { Copy, Tag } from "lucide-react";
 
+export const dynamic = 'force-dynamic';
 export default async function OffersPage() {
   const user = await requireAuth();
   
