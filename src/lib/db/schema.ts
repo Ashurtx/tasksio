@@ -4,7 +4,8 @@ import {
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
-export const roleEnum = pgEnum("role", ["owner", "admin", "employee", "publisher", "affiliate", "user"]);
+// Yahan se "user" hata diya gaya hai
+export const roleEnum = pgEnum("role", ["owner", "admin", "employee", "publisher", "affiliate"]);
 export const accountStatusEnum = pgEnum("account_status", ["active", "suspended", "archived"]);
 export const offerStatusEnum = pgEnum("offer_status", ["draft", "pending", "approved", "active", "paused", "disabled"]);
 export const conversionStatusEnum = pgEnum("conversion_status", ["pending", "approved", "rejected", "reversed"]);
