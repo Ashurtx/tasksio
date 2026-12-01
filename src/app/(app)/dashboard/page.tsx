@@ -1,5 +1,7 @@
 import { requireAuth } from "@/lib/auth/require";
 
+export const dynamic = 'force-dynamic';
+
 export default async function DashboardPage() {
   const user = await requireAuth();
 
